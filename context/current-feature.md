@@ -1,8 +1,25 @@
 # Current Feature
 
+## Dashboard UI Phase 3
+
+Build the main dashboard area. This is phase 3 of 3.
+
 ## Status
 
 Completed
+
+## Goals
+
+- [x] Replace the main content placeholder with the dashboard layout.
+- [x] Show recent collections and pinned items.
+- [x] Show up to 10 recent items.
+- [x] Add four stats cards at the top for total items, total collections, favorite items, and favorite collections.
+
+## Notes
+
+- [Dashboard UI Phase 3 spec](features/dashboard-phase-3-spec.md)
+- [Dashboard reference screenshot](screenshots/dashboard-ui-main.png)
+- Import the [mock data](../src/lib/mock-data.ts) directly for this phase.
 
 ## History
 
@@ -27,3 +44,10 @@ Completed
 - Linked item types and collections to read-only pages such as `/items/snippets` and imported the [mock data](../src/lib/mock-data.ts) directly.
 - Verified with lint, a production build using Turbopack worker threads for the sandbox, and Chrome checks for navigation, responsiveness, and keyboard focus.
 - [Dashboard UI Phase 2 spec](features/dashboard-phase-2-spec.md) and [dashboard reference screenshot](screenshots/dashboard-ui-main.png)
+
+### 2026-12-31 — Dashboard UI Phase 3
+
+- Built the main dashboard with four library stats, illustrated recent collections, pinned items, and up to ten recent items from the mock data.
+- Linked cards to collection pages and individual rows in the existing item type pages.
+- Verified with lint, a production build using Turbopack worker threads for the sandbox, and Chrome checks at widths from 320 to 1440 px.
+- [Dashboard UI Phase 3 spec](features/dashboard-phase-3-spec.md)

@@ -1,28 +1,8 @@
 import type { ReactNode } from "react";
-import {
-  Code,
-  File,
-  Image as ImageIcon,
-  Layers3,
-  LayoutDashboard,
-  Link as LinkIcon,
-  Sparkles,
-  StickyNote,
-  Terminal,
-} from "lucide-react";
+import { Layers3, LayoutDashboard } from "lucide-react";
 import Link from "next/link";
-
-const itemTypeStyles = {
-  snippet: { icon: Code, color: "text-blue-400" },
-  prompt: { icon: Sparkles, color: "text-violet-400" },
-  note: { icon: StickyNote, color: "text-yellow-300" },
-  command: { icon: Terminal, color: "text-orange-400" },
-  link: { icon: LinkIcon, color: "text-emerald-400" },
-  file: { icon: File, color: "text-gray-400" },
-  image: { icon: ImageIcon, color: "text-pink-400" },
-};
-
-type ItemTypeId = keyof typeof itemTypeStyles;
+import type { ItemTypeId } from "@/lib/mock-data";
+import { itemTypeStyles } from "./item-type-styles";
 
 interface SidebarItemType {
   id: ItemTypeId;

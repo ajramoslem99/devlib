@@ -18,26 +18,55 @@ export const itemTypes = [
   { id: "image", slug: "images", name: "Image", pluralName: "Images", icon: "Image", color: "#EC4899", kind: "file" },
 ] as const satisfies readonly ItemType[];
 
-type ItemTypeId = (typeof itemTypes)[number]["id"];
+export type ItemTypeId = (typeof itemTypes)[number]["id"];
 
-interface Collection {
+export interface Collection {
   id: string;
   name: string;
   defaultTypeId: ItemTypeId;
   isFavorite: boolean;
   updatedAt: string;
+  coverImage?: string;
 }
 
 export const collections = [
-  { id: "react-patterns", name: "React Patterns", defaultTypeId: "snippet", isFavorite: true, updatedAt: "2026-12-29T14:58:00Z" },
-  { id: "ai-prompts", name: "AI Prompts", defaultTypeId: "prompt", isFavorite: true, updatedAt: "2026-12-29T14:45:00Z" },
-  { id: "dev-resources", name: "Dev Resources", defaultTypeId: "link", isFavorite: false, updatedAt: "2026-12-29T13:00:00Z" },
-  { id: "terminal-kit", name: "Terminal Kit", defaultTypeId: "command", isFavorite: false, updatedAt: "2026-12-29T14:00:00Z" },
+  {
+    id: "react-patterns",
+    name: "React Patterns",
+    defaultTypeId: "snippet",
+    isFavorite: true,
+    updatedAt: "2026-12-29T14:58:00Z",
+    coverImage: "/collection-covers/react-patterns.webp",
+  },
+  {
+    id: "ai-prompts",
+    name: "AI Prompts",
+    defaultTypeId: "prompt",
+    isFavorite: true,
+    updatedAt: "2026-12-29T14:45:00Z",
+    coverImage: "/collection-covers/ai-prompts.webp",
+  },
+  {
+    id: "dev-resources",
+    name: "Dev Resources",
+    defaultTypeId: "link",
+    isFavorite: false,
+    updatedAt: "2026-12-29T13:00:00Z",
+    coverImage: "/collection-covers/dev-resources.webp",
+  },
+  {
+    id: "terminal-kit",
+    name: "Terminal Kit",
+    defaultTypeId: "command",
+    isFavorite: false,
+    updatedAt: "2026-12-29T14:00:00Z",
+    coverImage: "/collection-covers/terminal-kit.webp",
+  },
 ] as const satisfies readonly Collection[];
 
 type CollectionId = (typeof collections)[number]["id"];
 
-interface Item {
+export interface Item {
   id: string;
   title: string;
   itemTypeId: ItemTypeId;
@@ -176,6 +205,18 @@ export const items: Item[] = [
     isPinned: false,
     updatedAt: "2026-12-28T14:00:00Z",
     fileName: "dashboard-wireframe.png",
+  },
+  {
+    id: "release-checklist",
+    title: "Release Checklist",
+    itemTypeId: "note",
+    collectionIds: ["dev-resources"],
+    tags: ["deploy", "release"],
+    isFavorite: false,
+    isPinned: false,
+    updatedAt: "2026-12-28T10:00:00Z",
+    content:
+      "Confirm the migration order and rollback plan. Run a smoke test against the deployed build before announcing the release.",
   },
 ];
 
