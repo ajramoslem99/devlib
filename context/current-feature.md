@@ -1,27 +1,8 @@
 # Current Feature
 
-## Dashboard UI Phase 1
-
-Build the dashboard layout shell. This is phase 1 of 3.
-
 ## Status
 
 Completed
-
-## Goals
-
-- [x] Initialize shadcn/ui and install the components needed for the dashboard shell.
-- [x] Add the `/dashboard` route, the main layout, and any required global styles.
-- [x] Use dark mode by default.
-- [x] Add a top bar with display-only search and New Item controls.
-- [x] Add `Sidebar` and `Main` as `h2` placeholders for their respective areas.
-
-## Notes
-
-- [Dashboard UI Phase 1 spec](features/dashboard-phase-1-spec.md)
-- [Dashboard screenshot](screenshots/dashboard-ui-main.png)
-- Lint and production build passed. Chrome verified the layout at 320, 390, 768, and 1440 px.
-
 
 ## History
 
@@ -36,4 +17,13 @@ Completed
 ### 2026-12-31 — Dashboard UI Phase 1
 
 - Built the dark-by-default `/dashboard` shell with shadcn/ui, display-only search and New Item controls, and Sidebar and Main placeholders.
-- Verified with lint, a production build, and Chrome at desktop and mobile widths.
+- Verified with lint, a production build, and Chrome at 320, 390, 768, and 1440 px.
+- [Dashboard UI Phase 1 spec](features/dashboard-phase-1-spec.md)
+
+### 2026-12-31 — Dashboard UI Phase 2
+
+- Built the dashboard sidebar in phase 2 of 3, with an icon to toggle the desktop sidebar and a drawer on mobile.
+- Listed item types, favorite collections, and the three most recent collections. Added a user avatar area at the bottom.
+- Linked item types and collections to read-only pages such as `/items/snippets` and imported the [mock data](../src/lib/mock-data.ts) directly.
+- Verified with lint, a production build using Turbopack worker threads for the sandbox, and Chrome checks for navigation, responsiveness, and keyboard focus.
+- [Dashboard UI Phase 2 spec](features/dashboard-phase-2-spec.md) and [dashboard reference screenshot](screenshots/dashboard-ui-main.png)

@@ -1,5 +1,6 @@
 interface ItemType {
   id: string;
+  slug: string;
   name: string;
   pluralName: string;
   icon: string;
@@ -8,13 +9,13 @@ interface ItemType {
 }
 
 export const itemTypes = [
-  { id: "snippet", name: "Snippet", pluralName: "Snippets", icon: "Code", color: "#3B82F6", kind: "text" },
-  { id: "prompt", name: "Prompt", pluralName: "Prompts", icon: "Sparkles", color: "#8B5CF6", kind: "text" },
-  { id: "note", name: "Note", pluralName: "Notes", icon: "StickyNote", color: "#FDE047", kind: "text" },
-  { id: "command", name: "Command", pluralName: "Commands", icon: "Terminal", color: "#F97316", kind: "text" },
-  { id: "link", name: "Link", pluralName: "Links", icon: "Link", color: "#10B981", kind: "url" },
-  { id: "file", name: "File", pluralName: "Files", icon: "File", color: "#6B7280", kind: "file" },
-  { id: "image", name: "Image", pluralName: "Images", icon: "Image", color: "#EC4899", kind: "file" },
+  { id: "snippet", slug: "snippets", name: "Snippet", pluralName: "Snippets", icon: "Code", color: "#3B82F6", kind: "text" },
+  { id: "prompt", slug: "prompts", name: "Prompt", pluralName: "Prompts", icon: "Sparkles", color: "#8B5CF6", kind: "text" },
+  { id: "note", slug: "notes", name: "Note", pluralName: "Notes", icon: "StickyNote", color: "#FDE047", kind: "text" },
+  { id: "command", slug: "commands", name: "Command", pluralName: "Commands", icon: "Terminal", color: "#F97316", kind: "text" },
+  { id: "link", slug: "links", name: "Link", pluralName: "Links", icon: "Link", color: "#10B981", kind: "url" },
+  { id: "file", slug: "files", name: "File", pluralName: "Files", icon: "File", color: "#6B7280", kind: "file" },
+  { id: "image", slug: "images", name: "Image", pluralName: "Images", icon: "Image", color: "#EC4899", kind: "file" },
 ] as const satisfies readonly ItemType[];
 
 type ItemTypeId = (typeof itemTypes)[number]["id"];
@@ -23,13 +24,15 @@ interface Collection {
   id: string;
   name: string;
   defaultTypeId: ItemTypeId;
+  isFavorite: boolean;
+  updatedAt: string;
 }
 
 export const collections = [
-  { id: "react-patterns", name: "React Patterns", defaultTypeId: "snippet" },
-  { id: "ai-prompts", name: "AI Prompts", defaultTypeId: "prompt" },
-  { id: "dev-resources", name: "Dev Resources", defaultTypeId: "link" },
-  { id: "terminal-kit", name: "Terminal Kit", defaultTypeId: "command" },
+  { id: "react-patterns", name: "React Patterns", defaultTypeId: "snippet", isFavorite: true, updatedAt: "2026-12-29T14:58:00Z" },
+  { id: "ai-prompts", name: "AI Prompts", defaultTypeId: "prompt", isFavorite: true, updatedAt: "2026-12-29T14:45:00Z" },
+  { id: "dev-resources", name: "Dev Resources", defaultTypeId: "link", isFavorite: false, updatedAt: "2026-12-29T13:00:00Z" },
+  { id: "terminal-kit", name: "Terminal Kit", defaultTypeId: "command", isFavorite: false, updatedAt: "2026-12-29T14:00:00Z" },
 ] as const satisfies readonly Collection[];
 
 type CollectionId = (typeof collections)[number]["id"];
