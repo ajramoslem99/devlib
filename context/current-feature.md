@@ -1,8 +1,8 @@
 # Current Feature
 
-## Dashboard UI Phase 3
+## Prisma 7 and Neon PostgreSQL Setup
 
-Build the main dashboard area. This is phase 3 of 3.
+Set up Prisma ORM with serverless Neon PostgreSQL for DevLib.
 
 ## Status
 
@@ -10,16 +10,17 @@ Completed
 
 ## Goals
 
-- [x] Replace the main content placeholder with the dashboard layout.
-- [x] Show recent collections and pinned items.
-- [x] Show up to 10 recent items.
-- [x] Add four stats cards at the top for total items, total collections, favorite items, and favorite collections.
+- [x] Configure Prisma 7 with pooled `DATABASE_URL` for app queries and unpooled `DIRECT_URL` for migrations. Use separate Neon branches for development and production.
+- [x] Define the initial Prisma schema from the project overview, including the NextAuth `Account`, `Session`, and `VerificationToken` models.
+- [x] Add indexes and configure cascade deletes for dependent records.
+- [x] Create the initial migration and verify `migrate dev`, `migrate deploy`, and `migrate status` on disposable PostgreSQL databases.
+- [x] Apply `20270101085548_init` to the confirmed Neon development branch with `prisma migrate dev` and verify it with `prisma migrate status`.
 
 ## Notes
 
-- [Dashboard UI Phase 3 spec](features/dashboard-phase-3-spec.md)
-- [Dashboard reference screenshot](screenshots/dashboard-ui-main.png)
-- Import the [mock data](../src/lib/mock-data.ts) directly for this phase.
+- [Database setup spec](features/database-spec.md) and [Prisma schema](../prisma/schema.prisma).
+- Create a versioned Prisma migration for every schema change and apply the same migrations to production with `prisma migrate deploy`.
+- Prisma reports the Neon development database is up to date. The live schema matches the local Prisma schema.
 
 ## History
 
@@ -51,3 +52,10 @@ Completed
 - Linked cards to collection pages and individual rows in the existing item type pages.
 - Verified with lint, a production build using Turbopack worker threads for the sandbox, and Chrome checks at widths from 320 to 1440 px.
 - [Dashboard UI Phase 3 spec](features/dashboard-phase-3-spec.md)
+
+### 2027-01-01 — Prisma 7 and Neon PostgreSQL Setup
+
+- Configured Prisma 7.10.1 with pooled application queries and a direct Neon connection for Prisma Migrate.
+- Added the initial schema and NextAuth models. Applied `20270101085548_init` to the Neon development branch and verified migration status and schema consistency.
+- Added `npm run db:test` for a read-only application connection check and `npm run db:studio` to browse the development database locally.
+- [Database setup spec](features/database-spec.md)

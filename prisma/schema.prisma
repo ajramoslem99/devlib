@@ -1,0 +1,202 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ContentKind {
+  TEXT
+  URL
+  FILE
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime?
+  image         String?
+  passwordHash  String?
+
+  isPro                Boolean @default(false)
+  stripeCustomerId     String? @unique
+  stripeSubscriptionId String? @unique
+
+  accounts    Account[]
+  sessions    Session[]
+  itemTypes   ItemType[]
+  items       Item[]
+  collections Collection[]
+  tags        Tag[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ItemType {
+  id       String      @id @default(cuid())
+  name     String
+  slug     String
+  icon     String
+  color    String
+  kind     ContentKind
+  isSystem Boolean     @default(false)
+
+  // The initial migration enforces ownerless system types and unique system slugs.
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  items                 Item[]
+  defaultForCollections Collection[] @relation("DefaultCollectionType")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, slug])
+}
+
+model Item {
+  id          String      @id @default(cuid())
+  title       String
+  description String?
+  kind        ContentKind
+
+  content  String? @db.Text
+  fileUrl  String?
+  fileName String?
+  fileSize Int?
+  mimeType String?
+  url      String?
+  language String?
+
+  isFavorite Boolean   @default(false)
+  isPinned   Boolean   @default(false)
+  lastUsedAt DateTime?
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  itemTypeId String
+  // Check at statement end so deleting a user can cascade to both their items and types.
+  itemType   ItemType @relation(fields: [itemTypeId], references: [id], onDelete: NoAction)
+
+  collectionItems ItemCollection[]
+  tags            ItemTag[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, id])
+  @@index([userId, itemTypeId])
+  @@index([userId, updatedAt])
+  @@index([userId, isPinned, updatedAt])
+  @@index([userId, lastUsedAt])
+  @@index([itemTypeId])
+}
+
+model Collection {
+  id          String  @id @default(cuid())
+  name        String
+  description String?
+  isFavorite  Boolean @default(false)
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  defaultTypeId String?
+  defaultType   ItemType? @relation("DefaultCollectionType", fields: [defaultTypeId], references: [id], onDelete: SetNull)
+
+  items ItemCollection[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, id])
+  @@unique([userId, name])
+  @@index([userId, updatedAt])
+  @@index([defaultTypeId])
+}
+
+model ItemCollection {
+  // Both foreign keys require the same owner for the item and collection.
+  userId       String
+  itemId       String
+  collectionId String
+  addedAt      DateTime @default(now())
+
+  item       Item       @relation(fields: [userId, itemId], references: [userId, id], onDelete: Cascade)
+  collection Collection @relation(fields: [userId, collectionId], references: [userId, id], onDelete: Cascade)
+
+  @@id([itemId, collectionId])
+  @@index([collectionId, addedAt])
+}
+
+model Tag {
+  id   String @id @default(cuid())
+  name String
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  items ItemTag[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, id])
+  @@unique([userId, name])
+}
+
+model ItemTag {
+  userId String
+  itemId String
+  tagId  String
+
+  item Item @relation(fields: [userId, itemId], references: [userId, id], onDelete: Cascade)
+  tag  Tag  @relation(fields: [userId, tagId], references: [userId, id], onDelete: Cascade)
+
+  @@id([itemId, tagId])
+  @@index([tagId])
+}
+
+model Account {
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  sessionToken String   @id
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@id([identifier, token])
+}

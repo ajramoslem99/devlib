@@ -20,6 +20,30 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Database setup
+
+Use Node.js 24 LTS or Node.js 22.18 and later in the 22.x line. Run `npm ci` with dev dependencies to install the Prisma 7 CLI and generate Prisma Client. Client generation and schema validation work without a database connection.
+
+Copy `.env.example` to `.env.local` and fill in both connection strings from the same Neon development branch and database.
+
+- `DATABASE_URL` is the pooled connection for server-side app queries through the Prisma PostgreSQL adapter.
+- `DIRECT_URL` is the unpooled connection that `prisma.config.ts` passes to Prisma Migrate.
+
+Apply and check the versioned migrations on your development branch.
+
+```bash
+npx prisma migrate dev
+npx prisma migrate status
+```
+
+Run `npm run db:test` to check the app's pooled database connection. The script loads `.env.local` and `.env` and runs a read-only Prisma query against the `Item` table.
+
+Run `npm run db:studio` to browse the Neon development database in your browser. Prisma Studio uses the direct connection from `prisma.config.ts` and serves the interface locally.
+
+When changing the schema, use `npx prisma migrate dev --name describe_change` to create a migration, then run `npx prisma generate` to refresh the client. Prisma 7 treats client generation as a separate command.
+
+Configure the same two variables for the separate production branch in your deployment environment. Run `npx prisma migrate deploy` before starting the app in production.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
