@@ -1,26 +1,39 @@
 # Current Feature
 
-## Prisma 7 and Neon PostgreSQL Setup
+## Development Database Seed
 
-Set up Prisma ORM with serverless Neon PostgreSQL for DevLib.
+Populate DevLib with its built-in item types and an optional demo library for development. [Seed data specification](features/seed-spec.md)
 
 ## Status
 
-Completed
+Completed. Seeded and verified on the configured Neon development database. Rerun behavior was verified on disposable PostgreSQL.
 
 ## Goals
 
-- [x] Configure Prisma 7 with pooled `DATABASE_URL` for app queries and unpooled `DIRECT_URL` for migrations. Use separate Neon branches for development and production.
-- [x] Define the initial Prisma schema from the project overview, including the NextAuth `Account`, `Session`, and `VerificationToken` models.
-- [x] Add indexes and configure cascade deletes for dependent records.
-- [x] Create the initial migration and verify `migrate dev`, `migrate deploy`, and `migrate status` on disposable PostgreSQL databases.
-- [x] Apply `20270101085548_init` to the confirmed Neon development branch with `prisma migrate dev` and verify it with `prisma migrate status`.
+- [x] Configure `npx prisma db seed` to install the seven shared system item types.
+- [x] Use `npx prisma db seed -- --demo` on a development database to add the verified free demo user and the sample library. Store the demo password as a bcrypt hash with cost 12.
+- [x] Verify that all 18 items belong to the demo user and the expected collections, and that rerunning the seed preserves the records.
 
-## Notes
+## Demo collections
 
-- [Database setup spec](features/database-spec.md) and [Prisma schema](../prisma/schema.prisma).
-- Create a versioned Prisma migration for every schema change and apply the same migrations to production with `prisma migrate deploy`.
-- Prisma reports the Neon development database is up to date. The live schema matches the local Prisma schema.
+| Collection | Expected items |
+| --- | --- |
+| React Patterns | 3 TypeScript snippets |
+| AI Workflows | 3 prompts |
+| DevOps | 1 snippet, 1 command, 2 links |
+| Terminal Commands | 4 commands |
+| Design Resources | 4 links |
+
+## Run the seed
+
+Apply the existing Prisma migrations to your development database, then choose a command. [Prisma seeding documentation](https://www.prisma.io/docs/orm/v7/prisma-migrate/workflows/seeding)
+
+| Command | Data added |
+| --- | --- |
+| `npx prisma db seed` | Seven shared system item types |
+| `npx prisma db seed -- --demo` | System types and the demo library for `demo@devstash.io` |
+
+Run `npm run db:test` to display the system item types and demo library from the configured database.
 
 ## History
 
@@ -59,3 +72,9 @@ Completed
 - Added the initial schema and NextAuth models. Applied `20270101085548_init` to the Neon development branch and verified migration status and schema consistency.
 - Added `npm run db:test` for a read-only application connection check and `npm run db:studio` to browse the development database locally.
 - [Database setup spec](features/database-spec.md)
+
+### 2027-01-02 — Development Database Seed
+
+- Seeded seven system item types and an optional demo library with one account, five collections, and 18 items.
+- Extended `npm run db:test` to display the seeded records and retry a timed-out read once. Verified both the npm and direct `tsx` commands against Neon.
+- [Seed data specification](features/seed-spec.md)

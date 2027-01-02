@@ -11,7 +11,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "db:test": "node --network-family-autoselection-attempt-timeout=1500 --import tsx scripts/test-db.ts",
+    "db:test": "node --import tsx scripts/test-db.ts",
     "db:studio": "node --network-family-autoselection-attempt-timeout=1500 ./node_modules/prisma/build/index.js studio",
     "postinstall": "prisma generate"
   },
@@ -33,6 +33,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "bcryptjs": "^3.0.3",
     "dotenv": "^17.2.3",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",

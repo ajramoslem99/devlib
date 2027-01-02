@@ -36,7 +36,7 @@ npx prisma migrate dev
 npx prisma migrate status
 ```
 
-Run `npm run db:test` to check the app's pooled database connection. The script loads `.env.local` and `.env` and runs a read-only Prisma query against the `Item` table.
+Run `npm run db:test` to check the app's pooled database connection and display the system item types, demo account, collections, and items. The script loads `.env.local` and `.env` and uses read-only Prisma queries. If the demo account is missing, run `npx prisma db seed -- --demo` against your development database.
 
 Run `npm run db:studio` to browse the Neon development database in your browser. Prisma Studio uses the direct connection from `prisma.config.ts` and serves the interface locally.
 

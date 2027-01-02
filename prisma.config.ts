@@ -7,6 +7,7 @@ export default defineConfig({
   schema: "prisma/schema.prisma",
   migrations: {
     path: "prisma/migrations",
+    seed: "node --import tsx prisma/seed.ts",
   },
   // Generation and schema validation can run without database credentials.
   datasource: {
